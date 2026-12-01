@@ -1,0 +1,429 @@
+<title>Roteiro Comercial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: barra de topo, passos numerados e uma coluna de formulário (máx. 880px). Roxo da Konexo sobre neutros com leve tom violeta. */
+:root{
+  --bg:#F5F4F8; --surface:#FFFFFF; --soft:#EFEDF5; --fg:#0E0D12; --muted:#5C5967; --line:#DCD9E5;
+  --accent:#6D28D9; --accent-fg:#FFFFFF; --accent-soft:#EDE7FB; --ok:#17643A; --ok-soft:#E1F3E8; --warn:#8A5300; --warn-soft:#FBEFD6;
+  --font-head:'Space Grotesk',system-ui,sans-serif; --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0A0B; --surface:#141418; --soft:#1C1C22; --fg:#F4F3F7; --muted:#ABA7BA; --line:#2B2B34;
+    --accent:#A78BFA; --accent-fg:#0A0A0B; --accent-soft:#241C3D; --ok:#7FD8A1; --ok-soft:#12261A; --warn:#F2C26B; --warn-soft:#2B2210;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0A0B; --surface:#141418; --soft:#1C1C22; --fg:#F4F3F7; --muted:#ABA7BA; --line:#2B2B34;
+  --accent:#A78BFA; --accent-fg:#0A0A0B; --accent-soft:#241C3D; --ok:#7FD8A1; --ok-soft:#12261A; --warn:#F2C26B; --warn-soft:#2B2210;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--font-head);font-weight:500;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+h2{font-size:24px;line-height:1.2}
+h3{font-size:17px;line-height:1.3}
+p{margin:0}
+.wrap{max-width:880px;margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 12px}
+.brand{font-family:var(--font-head);font-size:18px;font-weight:700;letter-spacing:-0.02em}
+.who{color:var(--muted);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 22px}
+nav.steps button{background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 6px;min-height:52px;font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.steps button b{font-family:var(--font-head);font-size:15px;color:var(--fg)}
+nav.steps button[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
+nav.steps button.done b{color:var(--ok)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.btn.danger{color:var(--warn);border-color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.end{justify-content:flex-end}
+.stack{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card>h3{margin-bottom:4px}
+.hint{color:var(--muted);font-size:13.5px}
+.lead{color:var(--muted);margin-top:6px;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:14px}
+.wide{grid-column:1/-1}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld label{font-size:13px;font-weight:600}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:42px;font-size:16px}
+textarea{resize:vertical;min-height:84px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:4px 0}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.msg{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px;margin:10px 0;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--font-head);font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary small{font-family:var(--font-body);font-size:12.5px;color:var(--muted);white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:16px 18px 18px}
+blockquote{margin:0 0 4px;padding:10px 14px;background:var(--accent-soft);border-radius:10px;font-size:14px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{text-align:left;vertical-align:top;border-top:1px solid var(--line);padding:9px 10px}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-top:0}
+.lead-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.lead-item:first-of-type{border-top:0}
+.lead-item .n{font-weight:600}
+.badge{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--soft);color:var(--muted);margin-left:8px}
+.rep h3{margin-bottom:10px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 16px;font-size:14px}
+.kv div{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-wrap}
+.kv .l{color:var(--muted)}
+.kv .e{color:var(--muted)}
+@media (max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv .l{border-top:1px solid var(--line);padding-bottom:0}.kv .l+div{border-top:0;padding-top:0}}
+.note{padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:14px}
+.okbox{padding:12px 14px;border-radius:10px;background:var(--ok-soft);color:var(--ok);font-size:14px}
+ul.clean{margin:8px 0 0;padding-left:20px}
+ul.clean li{margin:4px 0}
+.status{min-height:20px;font-size:13px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Roteiro Comercial</div>
+    <div class="who" id="who"></div>
+  </header>
+  <nav class="steps" id="steps" aria-label="Etapas" hidden></nav>
+  <main id="view"></main>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='rc-leads-v1', CKEY='rc-cfg-v1', mem={};
+function load(k,def){try{var r=localStorage.getItem(k);return r?JSON.parse(r):def}catch(e){return mem[k]!==undefined?mem[k]:def}}
+function save(k,val){mem[k]=val;try{localStorage.setItem(k,JSON.stringify(val))}catch(e){}}
+var cfg=load(CKEY,{eu:'',ag:'Konexo'});
+var leads=load(KEY,[]);
+var cur=null, step=0;
+var STAGES=['','Pré-análise','Prospecção','Reunião','Relatório'];
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function v(k){var x=cur&&cur.d[k];return x===undefined||x===null||x===false?'':String(x).trim()}
+function P(k,label){return v(k)||'['+label+']'}
+function fmtDate(s){if(!s)return '';var p=s.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
+function brl(n){return 'R$ '+Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2})}
+function persist(){if(cur)cur.updated=Date.now();save(KEY,leads)}
+
+/* ---------- Estrutura dos campos ---------- */
+var PRE=[
+ {t:'Contato',f:[
+  {k:'nome',l:'Nome do contato'},{k:'empresa',l:'Empresa'},
+  {k:'segmento',l:'Segmento',ph:'ex.: massoterapia, estética, alimentação'},{k:'regiao',l:'Região de atuação'},
+  {k:'whats',l:'WhatsApp'},{k:'insta',l:'Instagram (@)'},
+  {k:'site',l:'Site'},
+  {k:'origem',l:'Como chegou até você',type:'sel',opts:['Conhecido ou colega de trabalho','Indicação','Instagram','Google Maps','Comércio local','Networking']}
+ ]},
+ {t:'Instagram',f:[
+  {k:'ig_seg',l:'Seguidores',type:'num'},{k:'ig_post',l:'Último post (quando)'},
+  {k:'ig_visual',l:'Qualidade visual',type:'sel',opts:['Boa','Média','Fraca','Sem identidade']},
+  {k:'ig_forte',l:'Ponto forte real (para elogiar)',ph:'ex.: os vídeos de atendimento em eventos'},
+  {k:'ig_falha',l:'Principal falha',ph:'ex.: grid sem padrão visual',w:1}
+ ]},
+ {t:'Google',f:[
+  {k:'g_existe',l:'Perfil da empresa no Google',type:'sel',opts:['Não existe','Existe, incompleto','Existe, completo']},
+  {k:'g_nota',l:'Nota e nº de avaliações'},
+  {k:'g_falha',l:'O que está errado ou faltando',w:1}
+ ]},
+ {t:'Site',f:[
+  {k:'s_tipo',l:'Situação do site',type:'sel',opts:['Não tem','Gerado por ferramenta','Próprio e profissional','Desatualizado']},
+  {k:'s_mob',l:'Funciona bem no celular?',type:'sel',opts:['Sim','Não','Não sei']},
+  {k:'s_whats',l:'Tem botão de WhatsApp?',type:'sel',opts:['Sim','Não']}
+ ]},
+ {t:'Anúncios e mercado',f:[
+  {k:'ads',l:'Anúncios',type:'sel',opts:['Não parece anunciar','Anuncia, criativos fracos','Anuncia, criativos bons']},
+  {k:'conc',l:'2 concorrentes que aparecem na região'}
+ ]},
+ {t:'Oportunidade',f:[
+  {k:'oport',l:'Oportunidade que vai abrir a conversa',type:'area',rows:2,w:1,ph:'Escreva como complemento de "Notei que...". Ex.: o Google ainda não mostra seus horários de atendimento'},
+  {k:'classe',l:'Classificação do lead',type:'sel',opts:['A','B','C']}
+ ]}
+];
+
+var MEET=[
+ {id:'b1',t:'1. Abertura',min:3,say:'"Obrigado pelo tempo, [Nome]. Hoje quero entender de verdade o seu negócio, o que você já fez de marketing e onde quer chegar. No final, te devolvo o que enxerguei e combinamos os próximos passos. Posso fazer algumas perguntas?" Fale 30 segundos sobre a agência e pare.',f:[
+  {k:'ab_obs',l:'Anotações da abertura'}]},
+ {id:'b2',t:'2. A pessoa',min:5,f:[
+  {k:'trajet',l:'Como começou no negócio? História e formação'},{k:'papel',l:'Papel hoje (atende, administra, vende)'},
+  {k:'equipe',l:'Sócios e equipe (quantas pessoas)'},{k:'motiv',l:'O que mais motiva e o que mais cansa'},
+  {k:'visao',l:'Onde quer estar em 1 ou 2 anos'}]},
+ {id:'b3',t:'3. O negócio',min:7,f:[
+  {k:'produto',l:'Produtos ou serviços e o principal'},{k:'lucro',l:'Qual vende mais e qual dá mais lucro'},
+  {k:'ticket',l:'Ticket médio e frequência de compra'},{k:'recorr',l:'Existe venda recorrente (planos, assinatura, retorno)?'},
+  {k:'dif',l:'Diferencial frente à concorrência'},{k:'sazon',l:'Sazonalidade e datas importantes'},
+  {k:'atend',l:'Região e forma de atendimento (local, domicílio, online)'},
+  {k:'cap',l:'Se chegasse o dobro de clientes, conseguiriam atender?',type:'sel',opts:['Sim, com folga','Com limite','Não consegue']},
+  {k:'cnpj',l:'CNPJ aberto ou em abertura? Nome e marca já registrados?'}]},
+ {id:'b4',t:'4. Como chegam clientes',min:5,f:[
+  {k:'canais',l:'Como a maioria chega hoje'},{k:'indic',l:'% de indicação'},
+  {k:'novos',l:'Novos clientes por mês (média)'},{k:'ideal',l:'Cliente ideal (idade, perfil, onde mora, o que procura)'},
+  {k:'conc2',l:'Concorrentes diretos e o que fazem melhor'},{k:'perdeu',l:'Já perdeu cliente para a concorrência? Por quê?'}]},
+ {id:'b5',t:'5. Presença digital',min:7,f:[
+  {k:'quem',l:'Quem cuida do Instagram e com que frequência'},{k:'repres',l:'O perfil representa bem o seu trabalho?'},
+  {k:'identidade',l:'Identidade visual',type:'sel',opts:['Não tem','Tem, mas fraca','Boa']},
+  {k:'g_cli',l:'Google: pede avaliações aos clientes?'},{k:'site_uso',l:'Site: quem fez e para que serve hoje'},
+  {k:'conteudo',l:'Conteúdos que geram mais resposta; fotos e vídeos existentes'},
+  {k:'autoriz',l:'Autorização de imagem dos clientes',type:'sel',opts:['Sim','Não','Parcial']},
+  {k:'agencias',l:'Já contratou agência ou freelancer? O que funcionou'},{k:'refs',l:'Perfis que admira'}]},
+ {id:'b6',t:'6. Anúncios',min:3,f:[
+  {k:'ja_anun',l:'Histórico com anúncios',type:'sel',opts:['Nunca anunciou','Já anunciou','Anuncia hoje']},
+  {k:'ads_hist',l:'Plataforma, tempo, quanto investiu e retorno'},
+  {k:'meta_conf',l:'Meta Business e pixel configurados?',type:'sel',opts:['Sim','Não','Não sei']},
+  {k:'resp',l:'Quem responde o WhatsApp e em quanto tempo'}]},
+ {id:'b7',t:'7. Dores e objetivos',min:6,say:'Confirme com as palavras do cliente: "Então o principal é [dor], e o sucesso seria [resultado]. É isso?"',f:[
+  {k:'dor',l:'Se resolvesse uma coisa agora, qual seria? (palavras do cliente)'},{k:'vender',l:'O que quer vender mais'},
+  {k:'meta3',l:'Sucesso em 3 meses (com número)'},{k:'meta6',l:'Sucesso em 6 meses (com número)'},
+  {k:'urg',l:'Por que agora? O que acontece se nada mudar?'},{k:'medo',l:'Maior preocupação ao contratar uma agência'}]},
+ {id:'b8',t:'8. Orçamento e decisão',min:5,say:'Se não quiser falar de valor, use faixas: "Tenho opções de R$ 1.800 a R$ 4.300 por mês. Em qual faixa você se sente mais confortável?"',f:[
+  {k:'orc',l:'Investimento mensal em serviços (R$)',type:'num'},{k:'verba',l:'Verba mensal de anúncios (R$)',type:'num'},
+  {k:'decisor',l:'Quem decide? Decide sozinho?'},{k:'inicio',l:'Quando quer começar e datas importantes (lançamento, campanha)'},
+  {k:'pagto',l:'Forma de pagamento preferida',type:'sel',opts:['À vista','Parcelado','Mensal','Não definiu']}]},
+ {id:'b9',t:'9. Devolutiva e próximos passos',min:4,say:'Resuma o que entendeu, apresente 2 ou 3 oportunidades, diga em uma frase a direção da solução (sem plano nem preço) e combine a data da proposta: "Vou montar uma proposta com diagnóstico, plano e investimento e te envio até [dia]."',f:[
+  {k:'resumo_ok',l:'Cliente confirmou o resumo?',type:'sel',opts:['Sim','Com ajustes']},
+  {k:'pontos',l:'Oportunidades apresentadas'},
+  {k:'prop_data',l:'Data combinada para enviar a proposta',type:'date'},
+  {k:'pend',l:'Acessos e materiais pendentes (Instagram, logo, fotos, vídeos, site, CNPJ)'},
+  {k:'obj',l:'Objeções ou dúvidas levantadas'}]}
+];
+var SCORES=[['sc_urg','Urgência'],['sc_mat','Maturidade digital'],['sc_orc','Orçamento compatível'],['sc_cap','Capacidade de atender'],['sc_dec','Proximidade da decisão']];
+var FLAGS=['Não sabe quanto vende nem quanto custa um cliente','Quer resultado imediato com verba muito baixa','O decisor não está na reunião e não há como falar com ele','Já passou por várias agências e culpa todas','Negócio sem capacidade para atender mais clientes'];
+var PREP=['Ficha de pré-análise preenchida e 2 ou 3 observações prontas','Confirmação enviada no dia anterior, com horário e link ou endereço','Pedi autorização para anotar: "Posso anotar tudo para não perder nenhum detalhe?"','Ficha de acompanhamento desta tela aberta'];
+
+/* ---------- Mensagens ---------- */
+function nome(){return P('nome','Nome')}
+function eu(){return cfg.eu||'[Seu nome]'}
+function ag(){return cfg.ag||'[Agência]'}
+var MSG={
+ wa_warm:function(){return 'Oi, '+nome()+'! Aqui é '+eu()+', da '+ag()+'. Lembrei de você e do projeto da '+P('empresa','Empresa')+'. Trabalho com marketing e presença digital e analisei o que vocês têm hoje. Notei que '+P('oport','oportunidade')+'. Tenho 2 ou 3 ideias que podem ajudar. Posso te mostrar em uma conversa de 20 minutos?'},
+ wa_cold:function(){return 'Olá, '+nome()+', tudo bem? Aqui é '+eu()+', da '+ag()+'. Vi o perfil da '+P('empresa','Empresa')+' e gostei de '+P('ig_forte','ponto forte')+'. Notei também que '+P('oport','oportunidade')+'. Fiz uma análise rápida e tenho 2 ou 3 ideias que podem ajudar. Posso te mostrar em uma conversa de 20 minutos?'},
+ ig:function(){return 'Olá, '+nome()+'! Acompanhei o trabalho da '+P('empresa','Empresa')+' e '+P('ig_forte','ponto forte')+'. Trabalho com presença digital para '+P('segmento','segmento')+' e vi uma oportunidade: '+P('oport','oportunidade')+'. Posso te mandar uma análise rápida por aqui ou prefere conversar por WhatsApp?'},
+ call:function(){return '1. Abertura: "Oi, '+nome()+', aqui é '+eu()+', da '+ag()+'. Tenho 30 segundos para dizer por que liguei? Se não for um bom momento, ligo outra hora."\n2. Motivo: "Analisei a presença digital da '+P('empresa','Empresa')+' e vi que '+P('oport','oportunidade')+'. Muita empresa do segmento perde cliente justamente nesse ponto."\n3. Pergunta: "Hoje, como os novos clientes chegam até vocês?"\n4. Convite: "Posso te mostrar o que encontrei em 20 minutos, por chamada ou presencialmente? Tenho [dia] às [hora] ou [dia] às [hora]."\n5. Sem tempo: "Sem problema. Te mando um resumo por WhatsApp e retomo na [dia]. Pode ser?"'},
+ fu1:function(){return 'Oi, '+nome()+', só passando para confirmar se recebeu minha mensagem sobre '+P('oport','oportunidade')+'. Posso te mandar um resumo?'},
+ fu2:function(){return nome()+', separei um exemplo de como empresas de '+P('segmento','segmento')+' estão resolvendo isso. Quer que eu envie?'},
+ fu3:function(){return 'Vou encerrar por aqui para não incomodar. Se fizer sentido conversar sobre a presença digital da '+P('empresa','Empresa')+', é só me chamar. Sucesso!'},
+ confirm:function(){var d=v('reuniao_data')?fmtDate(v('reuniao_data')):'[dia]',h=v('reuniao_hora')||'[hora]',f=v('reuniao_fmt')||'[Meet ou presencial]';return 'Combinado, '+nome()+'! Reunião marcada para '+d+' às '+h+', por '+f+'. Para aproveitarmos o tempo, me envie o @ do Instagram, o site (se tiver) e, se puder, 2 ou 3 coisas que você gostaria de melhorar. Até lá!'},
+ post:function(){return 'Obrigado pelo papo, '+nome()+'! Anotei que o principal é '+P('dor','dor principal')+' e que o sucesso para você seria '+P('meta3','resultado em 3 meses')+'. Vou montar a proposta com diagnóstico, plano e investimento e te envio até '+(v('prop_data')?fmtDate(v('prop_data')):'[dia]')+'. Para adiantar, pode me mandar '+P('pend','acessos, logo e fotos')+'? Marcamos a apresentação para [dia/hora].'}
+};
+
+var OBJ=[
+ ['"Já tenho alguém que cuida"','Ótimo, ter alguém já é um passo. A conversa não precisa substituir ninguém: posso te mostrar o que vi como uma segunda opinião, sem compromisso.'],
+ ['"Estou sem dinheiro para isso agora"','Entendo. Por isso a conversa é para entender o seu momento. Se não fizer sentido investir agora, você sai com um diagnóstico e ideias para aplicar sozinho.'],
+ ['"Quanto custa?"','Depende do que a empresa precisa, e por isso prefiro entender antes. Na reunião te mostro a opção que cabe no seu objetivo.'],
+ ['"Me manda por mensagem"','Posso mandar um resumo, mas sem conhecer seu negócio ele seria genérico. Em 20 minutos eu mostro algo feito para você. Qual horário fica melhor?'],
+ ['"Já tentei anúncio e não funcionou"','É comum. Costuma faltar objetivo claro, criativo ou público certo. Quero entender o que foi feito antes para não repetir o erro.'],
+ ['"Vou pensar"','Claro. Para eu respeitar seu tempo: o que precisaria estar claro para decidir se vale a conversa?']
+];
+
+/* ---------- Campos ---------- */
+function fh(f,def){
+  var id='f-'+f.k, val=cur.d[f.k]; val=val===undefined?'':val;
+  var t=f.type||def, c;
+  if(t==='area') c='<textarea id="'+id+'" data-k="'+f.k+'" rows="'+(f.rows||3)+'" placeholder="'+esc(f.ph||'')+'">'+esc(val)+'</textarea>';
+  else if(t==='sel') c='<select id="'+id+'" data-k="'+f.k+'"><option value="">Selecione</option>'+f.opts.map(function(o){return '<option value="'+esc(o)+'"'+(o===val?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+  else {var it=t==='num'?'number':t; c='<input id="'+id+'" type="'+it+'" '+(it==='number'?'min="0" step="any" inputmode="decimal" ':'')+'data-k="'+f.k+'" value="'+esc(val)+'" placeholder="'+esc(f.ph||'')+'">'}
+  return '<div class="fld'+(f.w?' wide':'')+'"><label for="'+id+'">'+esc(f.l)+'</label>'+c+'</div>';
+}
+function chk(k,text){return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(cur.d[k]?' checked':'')+'> <span>'+esc(text)+'</span></label>'}
+function fval(f){var x=v(f.k);if(!x)return '';if(f.type==='date')return fmtDate(x);if(f.k==='orc'||f.k==='verba')return brl(Number(x));return x}
+
+/* ---------- Navegação ---------- */
+function go(s){step=s;render();window.scrollTo(0,0)}
+function openLead(id){cur=leads.filter(function(l){return l.id===id})[0]||null;step=cur?cur.stage:0;render();window.scrollTo(0,0)}
+function render(){
+  var who=document.getElementById('who'),nav=document.getElementById('steps'),view=document.getElementById('view');
+  if(!cur){who.textContent='';nav.hidden=true;view.innerHTML=homeHTML();refreshLive();return}
+  who.textContent=(cur.d.empresa||cur.d.nome||'Lead sem nome');
+  nav.hidden=false;
+  nav.innerHTML=[1,2,3,4].map(function(i){return '<button data-act="step" data-s="'+i+'"'+(step===i?' aria-current="step"':'')+(cur.stage>i?' class="done"':'')+'><b>'+i+'</b>'+STAGES[i]+'</button>'}).join('');
+  view.innerHTML=[null,s1,s2,s3,s4][step]();
+  refreshLive();
+}
+
+/* ---------- Home ---------- */
+function homeHTML(){
+  var list=leads.length?leads.map(function(l){
+    return '<div class="lead-item"><div><span class="n">'+esc(l.d.empresa||l.d.nome||'Lead sem nome')+'</span>'+(l.d.classe?'<span class="badge">Lead '+esc(l.d.classe)+'</span>':'')+'<span class="badge">'+STAGES[l.stage]+'</span><div class="hint">'+esc(l.d.nome||'')+'</div></div><div class="row"><button class="btn sm" data-act="open" data-id="'+l.id+'">Abrir</button><button class="btn sm sec danger" data-act="del" data-id="'+l.id+'">Excluir</button></div></div>';
+  }).join(''):'<p class="hint">Nenhum lead ainda. Comece criando o primeiro.</p>';
+  return '<div class="stack">'
+   +'<div><h2>Seus leads</h2><p class="lead">Siga as quatro etapas para cada lead: pré-análise, prospecção, reunião e relatório. Tudo o que você preencher gera as mensagens e o relatório final.</p></div>'
+   +'<div class="card"><h3>Seus dados</h3><p class="hint">Entram automaticamente nas mensagens.</p><div class="grid"><div class="fld"><label for="c-eu">Seu nome</label><input id="c-eu" type="text" data-cfg="eu" value="'+esc(cfg.eu)+'"></div><div class="fld"><label for="c-ag">Nome da agência</label><input id="c-ag" type="text" data-cfg="ag" value="'+esc(cfg.ag)+'"></div></div></div>'
+   +'<div class="card"><div class="row" style="justify-content:space-between"><h3>Leads</h3><button class="btn" data-act="new">Novo lead</button></div><div style="margin-top:10px">'+list+'</div></div>'
+   +'<div class="card"><h3>Backup</h3><p class="hint">Os dados ficam salvos neste navegador e podem sumir se você limpar o histórico. Copie o backup de vez em quando e guarde em um lugar seguro.</p><div class="row" style="margin:12px 0"><button class="btn sec sm" data-act="backup">Copiar backup</button><button class="btn sec sm" data-act="restore">Restaurar do campo abaixo</button></div><textarea id="bk" rows="3" aria-label="Backup" placeholder="Cole aqui um backup para restaurar"></textarea><div class="status" id="bkst" role="status"></div></div>'
+   +'</div>';
+}
+
+/* ---------- Etapa 1 ---------- */
+function s1(){
+  return '<div class="stack"><div><h2>1. Pré-análise (5 minutos)</h2><p class="lead">Olhe o Instagram, o Google e o site antes de chamar. Escolha uma oportunidade concreta: é ela que abre a conversa.</p></div>'
+  +PRE.map(function(s){return '<div class="card"><h3>'+s.t+'</h3><div class="grid">'+s.f.map(function(f){return fh(f,'text')}).join('')+'</div></div>'}).join('')
+  +'<div class="note"><b>Lead A:</b> negócio ativo, presença fraca e sinais de investimento. <b>B:</b> boa presença com lacunas claras. <b>C:</b> sem estrutura ou sem sinal de orçamento; deixe para depois.</div>'
+  +'<div class="row end"><button class="btn" data-act="to2">Ir para a prospecção</button></div></div>';
+}
+
+/* ---------- Etapa 2 ---------- */
+function msgCard(id,title,sub,rec){
+  return '<div class="card"><h3>'+title+(rec?'<span class="tag">Recomendada</span>':'')+'</h3>'+(sub?'<p class="hint">'+sub+'</p>':'')+'<div class="msg" data-msg="'+id+'"></div><button class="btn sec sm" data-act="copy" data-msg="'+id+'">Copiar</button></div>';
+}
+function s2(){
+  var warm=v('origem')==='Conhecido ou colega de trabalho'||v('origem')==='Indicação';
+  return '<div class="stack"><div><h2>2. Prospecção</h2><p class="lead">As mensagens abaixo usam o que você preencheu na pré-análise. Copie, envie manualmente e registre o andamento. O único objetivo é agendar 20 a 30 minutos.</p></div>'
+  +msgCard('wa_warm','WhatsApp para quem você já conhece','Use quando o contato veio do trabalho ou de indicação.',warm)
+  +msgCard('wa_cold','WhatsApp direto','Para quem ainda não conhece você.',!warm)
+  +msgCard('ig','Instagram (DM)','')
+  +msgCard('call','Ligação (até 2 minutos)','')
+  +'<div class="card"><h3>Registro do envio</h3><div class="grid">'
+    +fh({k:'p_status',l:'Situação',type:'sel',opts:['Ainda não enviei','Mensagem enviada','Respondeu','Reunião marcada','Sem resposta']},'text')
+    +fh({k:'p_envio',l:'Data do envio',type:'date'},'text')+'</div></div>'
+  +'<div class="card"><h3>Se não responder</h3><p class="hint">Depois de três tentativas, marque como "Sem resposta" e retome em 60 dias.</p>'
+    +'<h3 style="font-size:15px;margin-top:12px">2 dias depois</h3><div class="msg" data-msg="fu1"></div><button class="btn sec sm" data-act="copy" data-msg="fu1">Copiar</button>'
+    +'<h3 style="font-size:15px;margin-top:14px">5 dias depois</h3><div class="msg" data-msg="fu2"></div><button class="btn sec sm" data-act="copy" data-msg="fu2">Copiar</button>'
+    +'<h3 style="font-size:15px;margin-top:14px">10 dias depois</h3><div class="msg" data-msg="fu3"></div><button class="btn sec sm" data-act="copy" data-msg="fu3">Copiar</button></div>'
+  +'<div class="card"><h3>Objeções comuns</h3><div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Objeção</th><th>Resposta sugerida</th></tr></thead><tbody>'+OBJ.map(function(o){return '<tr><td>'+esc(o[0])+'</td><td>'+esc(o[1])+'</td></tr>'}).join('')+'</tbody></table></div></div>'
+  +'<div class="card"><h3>Reunião agendada</h3><p class="hint">Ofereça duas opções de horário, nunca uma pergunta aberta. Preencha quando o cliente confirmar.</p><div class="grid">'
+    +fh({k:'reuniao_data',l:'Data',type:'date'},'text')+fh({k:'reuniao_hora',l:'Horário',type:'time'},'text')
+    +fh({k:'reuniao_fmt',l:'Formato',type:'sel',opts:['Chamada de vídeo','Presencial','Telefone']},'text')+'</div>'
+    +'<h3 style="font-size:15px;margin-top:14px">Mensagem de confirmação</h3><div class="msg" data-msg="confirm"></div><button class="btn sec sm" data-act="copy" data-msg="confirm">Copiar</button></div>'
+  +'<div class="row end"><button class="btn sec" data-act="step" data-s="1">Voltar à pré-análise</button><button class="btn" data-act="sched">Agendei a reunião</button></div></div>';
+}
+
+/* ---------- Etapa 3 ---------- */
+function blockKeys(b){return b.f.map(function(f){return f.k})}
+function s3(){
+  var info=(v('reuniao_data')?'Reunião em '+fmtDate(v('reuniao_data'))+(v('reuniao_hora')?' às '+v('reuniao_hora'):'')+(v('reuniao_fmt')?', '+v('reuniao_fmt').toLowerCase():'')+'.':'Reunião ainda sem data registrada na etapa 2.');
+  var blocks=MEET.map(function(b,i){
+    return '<details'+(i===0?' open':'')+'><summary><span>'+esc(b.t)+'</span><small>'+b.min+' min · <span data-count="'+b.id+'"></span></small></summary><div class="body">'
+      +(b.say?'<blockquote>'+esc(b.say)+'</blockquote>':'')+'<div class="grid">'+b.f.map(function(f){return fh(f,'area')}).join('')+'</div></div></details>';
+  }).join('');
+  var final='<details><summary><span>Avaliação final</span><small><span data-count="fin"></span></small></summary><div class="body"><p class="hint">Dê uma nota de 1 a 5 logo depois da reunião. Elas ajudam a definir o plano.</p><div class="grid">'
+    +SCORES.map(function(s){return fh({k:s[0],l:s[1],type:'sel',opts:['1','2','3','4','5']},'text')}).join('')+'</div>'
+    +'<h3 style="font-size:15px;margin-top:16px">Sinais de alerta</h3>'+FLAGS.map(function(t,i){return chk('rf'+i,t)}).join('')+'</div></details>';
+  return '<div class="stack"><div><h2>3. Reunião de diagnóstico</h2><p class="lead">'+esc(info)+' Anote as frases exatas do cliente: elas vão para a proposta. Fale 30% do tempo e ouça 70%.</p></div>'
+   +'<div class="card"><h3>Antes de começar</h3>'+PREP.map(function(t,i){return chk('prep'+i,t)}).join('')+'</div>'
+   +'<div>'+blocks+final+'</div>'
+   +'<div class="note">Não fale preço antes do bloco 8 e não prometa resultado nem entregas que a agência ainda não executa com segurança.</div>'
+   +'<div class="row end"><button class="btn sec" data-act="step" data-s="2">Voltar</button><button class="btn" data-act="rep">Finalizar e gerar relatório</button></div></div>';
+}
+
+/* ---------- Etapa 4: relatório ---------- */
+function recommend(){
+  var L=[],orc=Number(v('orc'))||0,verba=Number(v('verba'))||0;
+  if(!orc) L.push('Informe o investimento mensal (bloco 8 da reunião) para sugerir o plano.');
+  else if(orc<1790) L.push('Orçamento de '+brl(orc)+' abaixo do Essential (R$ 1.790 a 1.990/mês). Reduza o escopo, por exemplo identidade visual e reformulação do Instagram como projeto pontual. Não dê desconto para caber no plano.');
+  else if(orc<2690) L.push('Plano sugerido: Essential (R$ 1.790 a 1.990/mês).');
+  else if(orc<3890) L.push('Plano sugerido: Growth (R$ 2.690 a 2.990/mês).');
+  else L.push('Plano sugerido: Scale (R$ 3.890 a 4.290/mês).');
+  if(v('identidade')==='Não tem'||v('identidade')==='Tem, mas fraca') L.push('Somar identidade visual (básica R$ 800 a 1.500; completa R$ 1.500 a 3.500+).');
+  if(v('g_existe')&&v('g_existe')!=='Existe, completo') L.push('Somar Google Perfil da Empresa.');
+  if(v('s_tipo')==='Não tem'||v('s_tipo')==='Gerado por ferramenta') L.push('Somar landing page (R$ 1.500 a 2.500) ou site institucional WordPress (R$ 3.000 a 5.000).');
+  if(v('s_tipo')==='Desatualizado') L.push('Avaliar refazer o site ou manutenção (R$ 200 a 500/mês).');
+  if(verba){var g=verba*0.2;L.push('Gestão de tráfego: 20% da verba ('+brl(verba)+') = '+brl(g)+(g<400?', abaixo do mínimo sugerido de R$ 400 a 500/mês, que prevalece':'')+'. A verba de anúncios fica separada na proposta.')}
+  if(v('cap')==='Não consegue') L.push('Capacidade baixa: priorize estrutura (identidade, Google) antes de tráfego.');
+  if(v('autoriz')==='Não') L.push('Sem autorização de imagem dos clientes: obtenha antes de usar vídeos de atendimento.');
+  L.push('Valores são as referências do manual e devem ser ajustados por custo, horas e margem.');
+  return L;
+}
+function sections(){
+  var S=[];
+  PRE.forEach(function(s){S.push({t:'Pré-análise: '+s.t,rows:s.f.map(function(f){return [f.l,fval(f)]})})});
+  MEET.forEach(function(b){S.push({t:'Reunião: '+b.t.replace(/^\d+\.\s*/,''),rows:b.f.map(function(f){return [f.l,fval(f)]})})});
+  var sc=SCORES.map(function(s){return [s[1],v(s[0])]});
+  var nums=SCORES.map(function(s){return Number(v(s[0]))}).filter(function(n){return n>0});
+  if(nums.length) sc.push(['Média',(nums.reduce(function(a,b){return a+b},0)/nums.length).toFixed(1).replace('.',',')]);
+  var fl=FLAGS.filter(function(t,i){return cur.d['rf'+i]});
+  sc.push(['Sinais de alerta marcados',fl.length?fl.join('; '):'Nenhum']);
+  S.push({t:'Avaliação final',rows:sc});
+  S.push({t:'Recomendação para a proposta',rows:recommend().map(function(x,i){return [String(i+1),x]})});
+  return S;
+}
+function missing(){
+  var keys=[['nome','Nome do contato'],['empresa','Empresa'],['dor','Dor principal'],['meta3','Meta de 3 meses'],['orc','Investimento mensal'],['decisor','Quem decide'],['prop_data','Data da devolutiva da proposta'],['pend','Acessos e materiais pendentes']];
+  return keys.filter(function(k){return !v(k[0])}).map(function(k){return k[1]});
+}
+function reportText(){
+  var t='RELATÓRIO DO LEAD: '+(v('empresa')||v('nome')||'Sem nome')+'\nGerado em '+new Date().toLocaleDateString('pt-BR')+'\n';
+  sections().forEach(function(s){t+='\n## '+s.t+'\n';s.rows.forEach(function(r){t+='- '+r[0]+': '+(r[1]||'—')+'\n'})});
+  t+='\n## Mensagem pós-reunião\n'+MSG.post()+'\n';
+  return t;
+}
+function s4(){
+  var m=missing();
+  var body=sections().map(function(s){
+    return '<div class="card rep"><h3>'+esc(s.t)+'</h3><div class="kv">'+s.rows.map(function(r){return '<div class="l">'+esc(r[0])+'</div><div'+(r[1]?'':' class="e"')+'>'+esc(r[1]||'Não preenchido')+'</div>'}).join('')+'</div></div>';
+  }).join('');
+  return '<div class="stack"><div><h2>4. Relatório</h2><p class="lead">Tudo o que você anotou, organizado para montar a proposta comercial.</p></div>'
+   +(m.length?'<div class="note"><b>Pendências antes da proposta:</b><ul class="clean">'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'<div class="okbox">Todas as informações-chave foram preenchidas. Pode montar a proposta.</div>')
+   +'<div class="row"><button class="btn" data-act="copyreport">Copiar relatório completo</button><button class="btn sec" data-act="step" data-s="3">Voltar à reunião</button><button class="btn sec" data-act="home">Todos os leads</button></div>'
+   +body
+   +'<div class="card"><h3>Mensagem pós-reunião</h3><div class="msg" data-msg="post"></div><button class="btn sec sm" data-act="copy" data-msg="post">Copiar</button></div>'
+   +'<div class="card"><h3>Montando a proposta</h3><p class="hint">Siga a ordem: diagnóstico, objetivo, solução recomendada, entregáveis e quantidades, cronograma, responsabilidades da agência e do cliente, investimento, verba de mídia, condições e prazo contratual. Depois do sim: contrato, assinatura, pagamento e só então onboarding.</p></div></div>';
+}
+
+/* ---------- Atualização ao vivo ---------- */
+function refreshLive(){
+  var i,els=document.querySelectorAll('[data-msg]');
+  for(i=0;i<els.length;i++){var id=els[i].getAttribute('data-msg');if(els[i].tagName==='DIV'&&MSG[id])els[i].textContent=MSG[id]()}
+  if(!cur)return;
+  MEET.forEach(function(b){var e=document.querySelector('[data-count="'+b.id+'"]');if(e){var ks=blockKeys(b);e.textContent=ks.filter(function(k){return v(k)}).length+'/'+ks.length}});
+  var fe=document.querySelector('[data-count="fin"]');
+  if(fe){fe.textContent=SCORES.filter(function(s){return v(s[0])}).length+'/'+SCORES.length}
+}
+
+/* ---------- Ações ---------- */
+function copy(text,btn){
+  var o=btn.textContent;
+  function done(){btn.textContent='Copiado';setTimeout(function(){btn.textContent=o},1600)}
+  function fb(){var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(ok)done();else{btn.textContent='Selecione o texto e copie';setTimeout(function(){btn.textContent=o},2500)}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else fb();
+}
+function stageTo(n){if(cur.stage<n)cur.stage=n;persist()}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.getAttribute('data-act'),id=b.getAttribute('data-id');
+  if(a==='new'){var l={id:uid(),created:Date.now(),updated:Date.now(),stage:1,d:{}};leads.unshift(l);save(KEY,leads);openLead(l.id)}
+  else if(a==='open')openLead(id);
+  else if(a==='del'){
+    if(b.getAttribute('data-c')!=='1'){b.setAttribute('data-c','1');b.textContent='Confirmar exclusão';return}
+    leads=leads.filter(function(l){return l.id!==id});save(KEY,leads);render();
+  }
+  else if(a==='home'){cur=null;step=0;render();window.scrollTo(0,0)}
+  else if(a==='step')go(Number(b.getAttribute('data-s')));
+  else if(a==='to2'){stageTo(2);go(2)}
+  else if(a==='sched'){if(!v('p_status')||v('p_status')!=='Reunião marcada')cur.d.p_status='Reunião marcada';stageTo(3);go(3)}
+  else if(a==='rep'){stageTo(4);go(4)}
+  else if(a==='copy')copy(MSG[b.getAttribute('data-msg')](),b);
+  else if(a==='copyreport')copy(reportText(),b);
+  else if(a==='backup'){copy(JSON.stringify({cfg:cfg,leads:leads}),b)}
+  else if(a==='restore'){
+    var st=document.getElementById('bkst'),ta=document.getElementById('bk');
+    try{
+      var o=JSON.parse(ta.value);if(!o||!Array.isArray(o.leads))throw new Error('x');
+      var ids={};leads.forEach(function(l){ids[l.id]=1});
+      var n=0;o.leads.forEach(function(l){if(l&&l.id&&l.d&&!ids[l.id]){leads.push(l);n++}});
+      if(o.cfg&&!cfg.eu){cfg=o.cfg;save(CKEY,cfg)}
+      save(KEY,leads);render();document.getElementById('bkst').textContent=n+' lead(s) restaurado(s).';
+    }catch(err){st.textContent='Backup inválido. Cole o texto completo que você copiou.'}
+  }
+});
+function onField(e){
+  var t=e.target,k=t.getAttribute&&t.getAttribute('data-k'),c=t.getAttribute&&t.getAttribute('data-cfg');
+  if(c){cfg[c]=t.value;save(CKEY,cfg);return}
+  if(!k||!cur)return;
+  cur.d[k]=t.type==='checkbox'?t.checked:t.value;
+  persist();refreshLive();
+}
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+render();
+})();
+</script>
